@@ -81,4 +81,6 @@ alias dockerStopAll='docker stop ($docker ps -q)'
 alias diskUse='du -sh * | sort -rh'
 alias conv='conCommit.sh'
 alias removeWhitespace='removeWhitespace.sh'
-# alias krita="QT_QPA_PLATFORM=xcb krita"
+# Route Krita through XWayland: Krita 6 crashes on native Wayland under
+# Hyprland (null PQ profile in the Small Color Selector's HDR path).
+alias krita='QT_QPA_PLATFORM=xcb /usr/bin/krita'

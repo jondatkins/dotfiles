@@ -40,6 +40,27 @@ o.bind("SUPER + SHIFT + J", "Resize down", hl.dsp.window.resize({ x = 0, y = 50,
 o.bind("SUPER + I", "Show key bindings", "omarchy-menu-keybindings")
 --
 -- -- Workspace navigation
+-- Omarchy's Super+0 is per-monitor, so from the main monitor it goes to the
+-- main's own slot 10. Target the pen display's workspace 10 instead, and put
+-- the pointer on the tablet so the next stroke lands there.
+function FocusTabletWorkspace()
+	local tablet = hl.get_monitor("HDMI-A-1")
+	local on_tablet = tablet ~= nil and tablet.focused
+
+	hl.dispatch(o.workspaces.focus(10, "HDMI-A-1"))
+
+	if tablet and not on_tablet then
+		hl.dispatch(hl.dsp.cursor.move({
+			x = tablet.x + math.floor(tablet.width / 2),
+			y = tablet.y + math.floor(tablet.height / 2),
+		}))
+	end
+end
+
+o.bind_expressions[FocusTabletWorkspace] = "FocusTabletWorkspace()"
+-- Bind the keycode, not the "0" keysym: Omarchy's default is SUPER + code:19,
+-- and a keysym-only bind leaves it in place to win the keypress.
+o.rebind("SUPER + code:19", "Tablet workspace", FocusTabletWorkspace)
 -- hl.unbind("SUPER + CTRL + LEFT")
 -- hl.unbind("SUPER + CTRL + RIGHT")
 -- o.bind("SUPER + CTRL + LEFT", "Previous workspace", hl.dsp.focus({ workspace = "m-1" }))

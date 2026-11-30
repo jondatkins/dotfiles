@@ -35,8 +35,8 @@ cat >"$desktop_dir/krita.desktop" <<EOF
 [Desktop Entry]
 Name=Krita
 Comment=Digital Painting
-Exec=env QT_QPA_PLATFORM=xcb "$appimage" %F
-Icon=applications-graphics
+Exec=env DISABLE_WAYLAND=1 QT_QPA_PLATFORM=xcb "$appimage" %F
+Icon=krita
 Terminal=false
 Type=Application
 Categories=Graphics;2DGraphics;RasterGraphics;
@@ -45,5 +45,6 @@ EOF
 
 xdg-mime default krita.desktop application/x-krita
 
-ln -sf "$HOME"/Applications/krita-*.AppImage "$HOME/.local/bin/krita"
+# Fix the symlink command to use the exact downloaded appimage variable
+ln -sf "$appimage" "$HOME/.local/bin/krita"
 echo "Krita $version installed successfully."

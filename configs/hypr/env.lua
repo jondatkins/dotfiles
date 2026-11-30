@@ -1,0 +1,4 @@
+-- ~/.config/hypr/env.lua
+-- env = {
+-- 	"QT_QPA_PLATFORM,wayland;xcb",
+-- }

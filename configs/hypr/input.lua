@@ -12,15 +12,17 @@ hl.config({
 		kb_options = "compose:ralt",
 	},
 
-	-- xxxIf your Omarchy version supports device blocks inside config, place them here:
-	device = {
-		{
-			name = "wacom-bamboo-pen-pen",
-			output = "HDMI-A-1",
-		},
-		{
-			name = "wacom-one-pen-display-13-pen",
-			output = "DVI-D-1",
-		},
-	},
+})
+
+-- 2. Per-device config. Get device names from `hyprctl devices`.
+-- Pin the pen display's stylus to the pen display (HDMI-A-1) and the plain
+-- Bamboo tablet to the main monitor (DP-1) so the pointer lines up.
+hl.device({
+	name = "wacom-one-pen-display-13-pen",
+	output = "HDMI-A-1",
+})
+
+hl.device({
+	name = "wacom-bamboo-pen-pen",
+	output = "DP-1",
 })
