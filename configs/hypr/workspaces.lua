@@ -32,4 +32,13 @@ else
 		name = "wacom-one-pen-display-13-pen",
 		output = tablet_monitor,
 	})
+
+	for i = 1, 10 do
+		hl.workspace_rule({
+			workspace = tostring(10 + i),
+			monitor = main_monitor,
+			persistent = true,
+			default = i == 1,
+		})
+	end
 end
