@@ -22,6 +22,15 @@ o.bind("SUPER + U", "Toggle split", hl.dsp.layout("togglesplit"))
 -- o.bind("SUPER + CTRL + K", "Move window up", hl.dsp.window.move({ direction = "u" }))
 -- o.bind("SUPER + CTRL + J", "Move window down", hl.dsp.window.move({ direction = "d" }))
 --
+-- Unbind default layout toggles
+hl.unbind("SUPER + L")
+hl.unbind("SUPER + ALT + L")
+
+-- Reassign layout toggles
+o.bind("SUPER + T", "Cycle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
+o.bind("SUPER + ALT + T", "Cycle workspace layout back", "omarchy-hyprland-workspace-layout-toggle back")
+-- unbind tmux keybind toggle
+hl.unbind("SUPER + ALT + K")
 -- -- Swap windows: Alt + Super + HJKL
 o.bind("SUPER + ALT + H", "Swap window left", hl.dsp.window.swap({ direction = "l" }))
 o.bind("SUPER + ALT + L", "Swap window right", hl.dsp.window.swap({ direction = "r" }))
