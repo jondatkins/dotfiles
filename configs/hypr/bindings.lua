@@ -27,7 +27,7 @@ hl.unbind("SUPER + L")
 hl.unbind("SUPER + ALT + L")
 
 -- Reassign layout toggles
-o.bind("SUPER + T", "Cycle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
+o.bind("SUPER + Y", "Cycle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
 o.bind("SUPER + ALT + T", "Cycle workspace layout back", "omarchy-hyprland-workspace-layout-toggle back")
 -- unbind tmux keybind toggle
 hl.unbind("SUPER + ALT + K")
