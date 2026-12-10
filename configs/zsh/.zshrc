@@ -49,7 +49,9 @@ zvm_after_init_commands+=('source <(fzf --zsh)')
 
 export PATH=~/.npm-global/bin:$PATH
 
-eval "$(try init)"
+if [[ -z "$SSH_CONNECTION" ]]; then
+  eval "$(try init)"
+fi
 
 # use alt s to connect to a sesh session
 function sesh-sessions() {
