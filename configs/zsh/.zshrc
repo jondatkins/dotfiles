@@ -14,8 +14,6 @@ source ~/dotfiles/configs/scripts/neovimSwitcher.sh
 
 source $HOME/.config/zsh/p10k.zsh
 
-source /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme
-
 # This is for raspbian on the pi
 # Powerlevel10k (Arch or Pi)
 if [ -f /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme ]; then
