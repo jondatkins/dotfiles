@@ -32,8 +32,8 @@ git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ~/powerlevel10k
 # echo 'source ~/powerlevel10k/powerlevel10k.zsh-theme' >>~/.config/zsh/.zshrc
 sudo apt-get install -y libncurses5-dev libncursesw5-dev
 
-sudo apt install -y install zsh-autosuggestions
-sudo apt install -y install zsh-syntax-highlighting
+sudo apt install -y zsh-autosuggestions
+sudo apt install -y zsh-syntax-highlighting
 sudo apt install -y build-essential libssl-dev libffi-dev python3-dev
 # sudo apt install python3.10-venv
 sudo apt install -y python3-venv
@@ -42,12 +42,12 @@ sudo apt-get install -y python3-pip
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 sudo add-apt-repository ppa:git-core/ppa
 sudo apt-get upgrade git
-sudo apt install -y install fzf
-sudo apt install -y install bat
-sudo apt install -y install tmuxinator
-sudo apt install -y install tldr
-sudo apt install -y install fd
-sudo apt install -y install lsd
-sudo apt install -y install ripgrep
-sudo apt install -y install lazygit
+sudo apt install -y fzf
+sudo apt install -y bat
+sudo apt install -y tmuxinator
+sudo apt install -y tldr
+sudo apt install -y fd
+sudo apt install -y lsd
+sudo apt install -y ripgrep
+sudo apt install -y lazygit
 chsh : chsh -s $(which zsh)
