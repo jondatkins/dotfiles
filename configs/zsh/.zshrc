@@ -17,14 +17,44 @@ source $HOME/.config/zsh/p10k.zsh
 source /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme
 
 # This is for raspbian on the pi
-if [ -d ~/powerlevel10k ]
-then
+# Powerlevel10k (Arch or Pi)
+if [ -f /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme ]; then
+  source /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme
+elif [ -f ~/powerlevel10k/powerlevel10k.zsh-theme ]; then
   source ~/powerlevel10k/powerlevel10k.zsh-theme
 fi
 
-# pacman installs zsh plugins in /usr/share, so on arch source these files
-source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
-source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# Autosuggestions (Arch or Debian/Pi)
+if [ -f /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
+  source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+elif [ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
+  source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi
+
+# Syntax Highlighting (Arch or Debian/Pi)
+if [ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+  source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+elif [ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+  source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi
+
+# Vi-mode (Arch or local clone on Pi)
+if [ -f /usr/share/zsh/plugins/zsh-vi-mode/zsh-vi-mode.plugin.zsh ]; then
+  source /usr/share/zsh/plugins/zsh-vi-mode/zsh-vi-mode.plugin.zsh
+elif [ -f ~/.zsh-vi-mode/zsh-vi-mode.plugin.zsh ]; then
+  source ~/.zsh-vi-mode/zsh-vi-mode.plugin.zsh
+fi
+
+# Try (only run if installed)
+if command -v try >/dev/null 2>&1; then
+  eval "$(try init)"
+fi
+
+# # pacman installs zsh plugins in /usr/share, so on arch source these files
+# source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+# source /usr/share/zsh/plugins/zsh-vi-mode/zsh-vi-mode.plugin.zsh
+# source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# eval "$(try init)"
 
 if [ -d ~/.cargo/env ]
 then
@@ -37,7 +67,6 @@ export NVM_DIR="$HOME/.config/nvm"
 
 # Created by `pipx` on 2025-06-22 13:30:25
 export PATH="$PATH:/home/jon/.local/bin"
-source /usr/share/zsh/plugins/zsh-vi-mode/zsh-vi-mode.plugin.zsh
 # Only changing the escape key to `jk` in insert mode, we still
 # keep using the default keybindings `^[` in other modes
 ZVM_VI_INSERT_ESCAPE_BINDKEY=jk
@@ -49,7 +78,6 @@ zvm_after_init_commands+=('source <(fzf --zsh)')
 
 export PATH=~/.npm-global/bin:$PATH
 
-eval "$(try init)"
 
 # use alt s to connect to a sesh session
 function sesh-sessions() {
