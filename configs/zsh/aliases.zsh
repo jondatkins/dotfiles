@@ -60,7 +60,9 @@ alias refresh="exec zsh"
 alias reload='source ~/.zshrc'
 alias pi="ssh pi@raspberrypi"
 # bat is batcat on ubuntu, but not arch. Either have a OS sniffing conditional here, or just remember 'batcat'
-# alias bat="batcat"
+if ! command -v bat >/dev/null 2>&1 && command -v batcat >/dev/null 2>&1; then
+  alias bat="batcat"
+fi
 # I always want images scaled to the window's size. So either scale-down or zoom.
 alias feh="feh --scale-down -Z "
 alias fehl="fehl.sh"

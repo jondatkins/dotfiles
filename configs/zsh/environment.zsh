@@ -89,7 +89,12 @@ export XDG_MENU_PREFIX=arch- kbuildsycoca6
 # export MANWIDTH=999
 # export PAGER="most"
 # → Use Bat-extras for man pages in zsh/bash:
-eval "$(batman --export-env)"
+if command -v batman >/dev/null 2>&1; then
+  eval "$(batman --export-env)"
+elif command -v batcat >/dev/null 2>&1; then
+  export MANPAGER="sh -c 'col -bx | batcat -l man -p'"
+  export MANROFFOPT="-c"
+fi
 # → Use Bat (by itself) for man pages:
 # export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 export MANPAGER="less -R --use-color -Dd+r -Du+b"
