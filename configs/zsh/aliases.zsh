@@ -19,7 +19,7 @@ alias clr='clear'
 # aliases from Elijah Manor's dotfiles
 alias weather="curl -4 wttr.in/derby"
 alias vim="nvim-lazy"
-alias vi="nvim-lazy"
+# alias vi="nvim-lazy"
 alias vimrcs="source ~/.config/nvim/init.lua"
 alias tmuxrcs="tmux source-file ${DOTFILES}/configs/tmux/tmux.conf"
 alias mux=tmuxinator
