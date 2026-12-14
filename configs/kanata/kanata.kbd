@@ -75,6 +75,7 @@
   lctl lmet lalt           @syb            ralt rmet rctl
 )
 
+;; caps lock
 (deflayer numbers
   _    _    _    _    _    _    nlk  _  _  _   _    _    _    _
   _    S-1    S-2 S-3 S-4 S-5  S-6   S-7  S-8  S-9  S-0  _    _    
@@ -83,6 +84,7 @@
   _    _    _              -              _    _    _
 )
 
+;; space
 (deflayer symbols
   _    _    _    _    _    _    nlk  -  -  -  -    _    _    _
   _    _    _ _ _ _  _   -  -  -  _  _    _    
@@ -91,6 +93,7 @@
   _    _    _              _              _    _    _
 )
 
+;; w key
 (deflayer arrows
  _    f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12  _
  _    _    _    _    _    _    C-S-tab pgup up pgdn C-tab _  _    

@@ -117,3 +117,4 @@ sudo pacman --needed --noconfirm clang
 sudo pacman -S --needed --noconfirm clang lldb
 sudo pacman -Syu --needed --noconfirm libcdio
 sudo pacman -S --needed --noconfirm rmpc mpd
+sudo pacman -S --needed --noconfirm tailscale

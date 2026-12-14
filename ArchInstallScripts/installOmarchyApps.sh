@@ -50,3 +50,5 @@ sudo pacman -S --needed --noconfirm prettier
 yay -S --needed --noconfirm tmuxinator
 yay -S --needed --noconfirm vial-appimage
 # curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.5/install.sh | bash
+sudo pacman -S --needed --noconfirm tailscale
+sudo systemctl enable --now tailscaled
