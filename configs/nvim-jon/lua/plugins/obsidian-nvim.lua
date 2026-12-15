@@ -1,5 +1,5 @@
 return {
-  "https://github.com/obsidian-nvim/obsidian.nvim",
+	"https://github.com/obsidian-nvim/obsidian.nvim",
 	lazy = false,
 	config = function()
 		local function is_arch()
@@ -25,7 +25,7 @@ return {
 			--   Dropbox: ~/Dropbox/<Vault>
 			workspace_path = vim.fn.expand("~/Documents/Notes")
 		elseif is_arch() then
-			workspace_path = vim.fn.expand("~/Documents/Notes")
+			workspace_path = vim.fn.expand("~/Dropbox/obsidian")
 		else
 			workspace_path = "/run/media/veracrypt64/Notes/"
 		end
@@ -44,4 +44,3 @@ return {
 		vim.keymap.set("n", "<leader>nt", "<cmd>Obsidian today<cr>", { desc = "Today's daily note" })
 	end,
 }
-
