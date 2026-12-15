@@ -15,4 +15,12 @@ sudo apt -y install tldr
 sudo apt -y install fd-find
 sudo apt -y install lsd
 sudo apt -y install ripgrep
-# sudo apt install -y install lazygit
+curl -fsSL https://alexpasmantier.github.io/television/install.sh | bash
+# Download the latest v2.36.0 ARM64 package
+wget https://github.com
+
+# Install it using apt
+sudo apt install ./sesh_2.36.0_linux_arm64.deb
+
+# Clean up the downloaded file
+rm sesh_2.36.0_linux_arm64.deb
