@@ -1,2 +1,2 @@
 #!/bin/bash
-rsync -avh --delete --progress ~/test/ pi:/mnt/nvme/shared/backups/test/
+rsync -avh --delete --progress ~/ pi:/mnt/nvme/shared/backups/Home/

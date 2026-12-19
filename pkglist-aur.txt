@@ -1,0 +1,12 @@
+apps2samsung-bin
+elephant
+gforth
+kanata
+sesh-bin
+tmuxinator
+vial-appimage
+wacomtablet
+weathr
+wego
+zsh-theme-powerlevel10k-git
+zsh-vi-mode
