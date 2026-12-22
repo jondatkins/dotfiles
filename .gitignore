@@ -4,3 +4,5 @@ configs/retroarch/*
 configs/w3m/cookie
 configs/steam/
 configs/fcitx5/profile
+.stfolder/
+configs/mpd/database
