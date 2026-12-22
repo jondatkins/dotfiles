@@ -46,7 +46,7 @@ fi
 # Try (only run if installed)
 if command -v try >/dev/null 2>&1; then
   if [[ -z "$SSH_CONNECTION" ]]; then
-    eval "$(try init)"
+    # eval "$(try init)"
   fi
 fi
 
